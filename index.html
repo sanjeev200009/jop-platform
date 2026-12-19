@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" id="meta-theme-color" content="#ece8e1">
+  <title>Talent Pulse — by Career141</title>
+  <meta name="description" content="Clear drawings, clear words, clear steps. The job platform by Career141.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <script type="module" crossorigin src="/assets/index-BI-YUV8K.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-mACCF310.css">
+</head>
+
+<body>
+  <!-- Subtle top scroll-progress hairline (composite-only scaleX) -->
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress"></span></div>
+
+  <main class="hero">
+    <canvas id="scene" aria-hidden="true"></canvas>
+
+    <div class="ui">
+      <header class="bar">
+        <div class="bar__inner">
+          <a class="logo" href="#" aria-label="Talent Pulse by Career141">
+            <span class="logo-stack">
+              <img class="logo-img logo-img--light" src="/assets/talent-pulse-logo.webp" alt="Talent Pulse">
+              <img class="logo-img logo-img--dark" src="/assets/talent-pulse-logo-reversed.webp" alt=""
+                aria-hidden="true">
+            </span>
+            <span class="emp-tag">For employers</span>
+          </a>
+
+          <ul class="links">
+            <li><a href="#why-section">Features</a></li>
+            <li><a href="#next-section">Hiring forecast</a></li>
+            <li><a href="#why-section">Live demo</a></li>
+            <li><a href="#next-section">See all prices</a></li>
+          </ul>
+
+          <div class="side">
+            <button type="button" class="lang-btn" id="lang-btn" aria-label="Change language (English, Sinhala, Tamil)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M3 12h18"/>
+                <path d="M12 3a14 14 0 0 1 0 18"/>
+                <path d="M12 3a14 14 0 0 0 0 18"/>
+              </svg>
+              <span class="lang-code">EN</span>
+            </button>
+            <a class="side-link" href="#"><span class="side-link-text">Sign in</span></a>
+            <a class="cta" href="#next-section">
+              <span class="cta-label">Post a job</span>
+              <span class="cta-chip" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M5 12h14" />
+                  <path d="m13 6 6 6-6 6" />
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <div class="eyebrow">
+        <i class="eyebrow-bar" aria-hidden="true"></i>
+        <span class="eyebrow-text">TALENT PULSE · BY CAREER141</span>
+      </div>
+
+      <h1>
+        <span class="l1">Your next step starts</span>
+        <span><i>right from</i> <span class="y">where you are</span></span>
+      </h1>
+
+      <form class="tp-search" id="hero-search" role="search" autocomplete="off">
+        <div class="tp-search__field">
+          <svg class="tp-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.8-3.8" />
+          </svg>
+          <input class="tp-search__input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false"
+            aria-controls="hero-search-list" aria-label="Search jobs, places, companies"
+            placeholder="Job, place or company">
+          <button class="tp-search__go" type="submit">
+            <span class="tp-search__long">Show 9,400 jobs</span>
+            <span class="tp-search__short">Show 9,400</span>
+            <span class="cta-chip" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" />
+              </svg>
+            </span>
+          </button>
+        </div>
+
+        <div class="tp-search__picked" role="group" aria-label="Your filters" hidden></div>
+        <div class="tp-search__note" role="status" hidden></div>
+        <div id="hero-search-list" class="tp-search__list" role="listbox" aria-label="Suggestions" hidden></div>
+        <span class="tp-sr tp-search__status" role="status" aria-live="polite"></span>
+      </form>
+
+      <div class="dock">
+        <div class="toggle" role="group" aria-label="Switch audience view">
+          <button id="bm" type="button" aria-pressed="true">
+            <span class="pill-bg" aria-hidden="true"></span>
+            <span class="pill-content">
+              <b>Job seekers</b>
+              <small>Clear roles · Exact pay</small>
+            </span>
+          </button>
+          <button id="bn" type="button" aria-pressed="false">
+            <span class="pill-bg" aria-hidden="true"></span>
+            <span class="pill-content">
+              <b>For employers</b>
+              <small>Find your team · 11 industries</small>
+            </span>
+          </button>
+        </div>
+        <p class="cap">Real monthly pay in LKR, verified Sri Lankan companies,<br>and a clear answer on where your application stands — free, always.</p>
+        <a href="#next-section" class="hero-flow" aria-label="Scroll to next section">
+          <span class="hero-flow__line" aria-hidden="true"><i></i></span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Section 2: Seamlessly carries the Hero atmosphere into Job Seeker (Explore All Jobs) or Employer (Forecast + Price Card) -->
+  <section id="next-section" class="sec2" aria-label="Explore Talent Pulse">
+    <div class="sec2__atmo" aria-hidden="true"></div>
+
+    <!-- EMPLOYER MODE: Forecast + Price Card (05 · Employer site public) -->
+    <div id="sec-employer" class="sec2__inner" hidden>
+      <div class="sec2__head" data-reveal>
+        <div class="sec2__eyebrow">
+          <i class="sec2__bar" style="background:#d35403" aria-hidden="true"></i>
+          <span>HIRING FORECAST · SIMPLE PRICING</span>
+        </div>
+        <h2 class="sec2__title">Know who is ready before <i>you spend a rupee</i></h2>
+        <p class="sec2__lead">Pick a role below or search above. See active Sri Lankan candidates, current Colombo pay bands, and simple pricing before your job goes live.</p>
+      </div>
+
+      <div class="fc-roles" role="group" aria-label="Choose a role to forecast" data-reveal></div>
+
+      <div class="fc-grid" data-reveal>
+        <div class="fc-card">
+          <div class="fc-card__top">
+            <div class="fc-ind">
+              <i class="fc-ind-bar" aria-hidden="true"></i>
+              <span class="fc-ind-name">IT and software</span>
+            </div>
+            <span class="fc-live-tag">LIVE MARKET ESTIMATE</span>
+          </div>
+
+          <h3 class="fc-role-title">Software engineer</h3>
+
+          <div class="fc-metrics">
+            <div class="fc-metric">
+              <span class="fc-metric__label">ACTIVE CANDIDATES</span>
+              <strong class="fc-val-candidates">1,420</strong>
+              <small class="fc-note-candidates">Verified profiles in Colombo and remote</small>
+            </div>
+            <div class="fc-metric">
+              <span class="fc-metric__label">FIRST SHORTLIST</span>
+              <strong class="fc-val-shortlist">48 hours</strong>
+              <small class="fc-note-shortlist">Typical time to first 8 matched applicants</small>
+            </div>
+            <div class="fc-metric fc-metric--wide">
+              <span class="fc-metric__label">MARKET PAY BAND</span>
+              <strong class="fc-val-pay">LKR 380,000 – 560,000</strong>
+              <small class="fc-note-pay">PER MONTH · CURRENT COLOMBO MEDIAN</small>
+            </div>
+          </div>
+
+          <div class="fc-readiness">
+            <div class="fc-track" aria-hidden="true">
+              <span class="fc-seg-ready" style="transform:scaleX(0.68)"></span>
+              <span class="fc-flow-bead"></span>
+            </div>
+            <div class="fc-readiness__labels">
+              <span class="fc-ready-label">68% ready immediately</span>
+              <span class="fc-open-label">32% open within 30 days</span>
+            </div>
+          </div>
+
+          <div class="fc-pulse">
+            <span class="tp-ptile tp-ptile--cream" aria-hidden="true">P</span>
+            <p class="fc-pulse-text">Strong supply in React, TypeScript and Java. Hybrid roles receive 2.4x faster replies than 5-day office roles.</p>
+          </div>
+        </div>
+
+        <aside class="pc-card" aria-label="Simple employer pricing">
+          <div class="pc-card__top">
+            <span class="pc-eyebrow">QUICK POST · NO ACCOUNT NEEDED</span>
+            <div class="pc-tier" role="group" aria-label="Choose pricing option">
+              <button type="button" data-tier="single" aria-pressed="true">Single role</button>
+              <button type="button" data-tier="pack" aria-pressed="false">3-role pack</button>
+            </div>
+          </div>
+
+          <div class="pc-price">
+            <strong class="pc-amount">LKR 28,500</strong>
+            <span class="pc-unit">PER JOB POST · LIVE FOR 30 DAYS</span>
+          </div>
+
+          <ul class="pc-list">
+            <li><span class="pc-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Start with your company email — no full setup first</li>
+            <li><span class="pc-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Verified employer badge after business check</li>
+            <li><span class="pc-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Pulse fit reasons on every single applicant</li>
+            <li><span class="pc-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>One clear chat per candidate, from New to Hired</li>
+          </ul>
+
+          <div class="pc-flow" aria-label="Quick Post steps">
+            <span class="pc-flow__step is-on"><i>1</i>Email code</span>
+            <span class="pc-flow__line" aria-hidden="true"><span></span></span>
+            <span class="pc-flow__step"><i>2</i>Preview</span>
+            <span class="pc-flow__line" aria-hidden="true"><span></span></span>
+            <span class="pc-flow__step"><i>3</i>Live</span>
+          </div>
+
+          <div class="pc-actions">
+            <button type="button" class="pc-cta">
+              <span>Quick Post this role</span>
+              <span class="cta-chip" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14"/>
+                  <path d="m13 6 6 6-6 6"/>
+                </svg>
+              </span>
+            </button>
+            <p class="pc-msg" role="status" hidden></p>
+            <p class="pc-footnote">Preview first. Pay only when your role goes live.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- JOB SEEKER MODE: Explore All Jobs (04 · Job seeker site public) -->
+    <div id="sec-seeker" class="sec2__inner sec2__inner--seeker">
+      <div class="sec2__head sec2__head--seeker" data-reveal>
+        <div class="sec2__eyebrow">
+          <i class="sec2__bar" style="background:#034121" aria-hidden="true"></i>
+          <span>EXPLORE ALL JOBS · 22 GROUPS · 11 INDUSTRIES</span>
+        </div>
+        <h2 class="sec2__title">Honest roles across eleven <i>Sri Lankan industries</i></h2>
+      </div>
+
+      <!-- Minimal Talent Pulse FilterSentence + ReadySwitch -->
+      <div class="sk-filterbar" data-reveal>
+        <p class="tp-sentence" aria-label="Filter jobs"></p>
+        <button type="button" class="tp-switch" role="switch" aria-checked="false">
+          <span>Only jobs I’m ready for</span>
+          <span class="tp-switch__track" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="sk-cats-wrap" data-reveal>
+        <div class="sk-cats-head">
+          <span class="sk-cats-label">BROWSE 11 INDUSTRIES · WHAT’S INSIDE EACH</span>
+          <span class="sk-count-line sk-count">9,400 open roles across 22 groups</span>
+        </div>
+        <div class="sk-cats" role="tablist" aria-label="Browse Sri Lankan industries"></div>
+      </div>
+
+      <!-- Official Talent Pulse IndustryHeader (reveals when a specific industry is picked) -->
+      <div id="sk-industry-header" class="tp-ind-header" hidden></div>
+
+      <!-- Centered single column of crisp long Talent Pulse job cards -->
+      <div class="sk-jobs" role="list"></div>
+
+      <!-- Single clean register section after the cards -->
+      <div class="sk-register" data-reveal>
+        <div class="sk-register__art" role="img" aria-label="Ask like you would ask a friend."></div>
+        <div class="sk-register__copy">
+          <div class="sec2__eyebrow">
+            <span class="tp-ptile" aria-hidden="true">P</span>
+            <span>PULSE</span>
+          </div>
+          <h3>I’m Pulse. Create a free account.</h3>
+          <p>I’ll tell you in plain words how well each role fits you, and when an employer reads your CV.</p>
+          <a href="#" class="tp-btn tp-btn--primary tp-btn--arrow sk-register__btn">
+            <span>Create free account</span>
+            <span class="tp-btn__chip" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/>
+                <path d="m13 6 6 6-6 6"/>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Mossline-inspired Pinned Scroll Story + Rising Rounded Solutions Panel -->
+  <section id="why-section" class="sec3" aria-label="Why Talent Pulse">
+    <!-- Part A: Pinned Sticky Scroll Story -->
+    <div class="tp-story" id="tp-story">
+      <div class="tp-story__stage">
+        <!-- Atmospheric camera box: drifting mist + fine-line Talent Pulse architectural backdrop -->
+        <div class="tp-story__cam" id="story-cam" aria-hidden="true">
+          <div class="tp-story__mist"></div>
+          <div class="tp-story__art" id="story-art"></div>
+          <div class="tp-story__grid"></div>
+        </div>
+
+        <!-- Soft drifting fog bank for Beat 2 readability -->
+        <div class="tp-story__fog" id="story-fog" aria-hidden="true">
+          <div class="tp-story__fog-base"></div>
+          <div class="tp-story__fog-a"></div>
+          <div class="tp-story__fog-b"></div>
+        </div>
+
+        <!-- Beat 1 (L2): Word-by-word Vision Statement -->
+        <div class="tp-layer tp-layer--vision" id="story-l1"></div>
+
+        <!-- Beat 2 (L3): Word-by-word Statement + 4 Floating Interactive Hotspots -->
+        <div class="tp-layer tp-layer--acct" id="story-l2"></div>
+
+        <!-- Beat 3 (L4): Station Proof — Heading + 3D Tilting Telemetry Card + 5-Row Index -->
+        <div class="tp-layer tp-layer--station" id="story-l3"></div>
+
+        <!-- Minimal bottom story progress HUD -->
+        <div class="tp-story__hud">
+          <div class="tp-story__beats" role="group" aria-label="Story chapters">
+            <button type="button" class="tp-story__beat is-active" data-beat="0">01</button>
+            <button type="button" class="tp-story__beat" data-beat="1">02</button>
+            <button type="button" class="tp-story__beat" data-beat="2">03</button>
+          </div>
+          <div class="tp-story__prog" aria-hidden="true"><i id="story-prog-bar"></i></div>
+          <span class="tp-story__caption" id="story-beat-label">OVERVIEW</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Part B: Rising Rounded Editorial Panel (slides up over pinned stage) -->
+    <div class="tp-sol" id="tp-sol">
+      <div class="tp-sol__inner">
+        <div class="tp-sol__head" id="sol-head"></div>
+
+        <!-- Scroll-driven Pinned Parcel Application Tracker (shown cleanly in Job Seeker mode) -->
+        <div class="tp-track-pin" id="sol-tracker-pin">
+          <div class="tp-track-pin__stage">
+            <div class="tp-track tp-track--art cand-tracker tp-sol__tracker" id="sol-tracker"></div>
+            <div class="tp-track-pin__cue" aria-hidden="true">
+              <span class="tp-track-pin__status" id="track-pin-status">STEP 1 OF 4 · SCROLL TO ADVANCE</span>
+              <span class="tp-track-pin__bar"><i id="track-pin-bar"></i></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Tall Interactive Pointer-Tilting Pathway Cards -->
+        <div class="tp-sol__cards" id="sol-cards"></div>
+
+        <!-- 4 Count-Up Proof Stats -->
+        <div class="tp-sol__stats" id="sol-stats"></div>
+
+        <!-- Single Clean Closing CTA -->
+        <div class="tp-sol__cta-row" id="sol-cta"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Adaptive Footer (Parent brand Career141 + Public Sitemap routes) -->
+  <footer id="site-footer" class="ft">
+    <div class="ft__inner">
+      <div class="ft__brand">
+        <span class="logo-stack ft__logo">
+          <img class="logo-img ft-logo--light" src="/assets/talent-pulse-logo.webp" alt="Talent Pulse">
+          <img class="logo-img ft-logo--dark" src="/assets/talent-pulse-logo-reversed.webp" alt="" aria-hidden="true">
+        </span>
+        <p class="ft__tag">Clear drawings, clear words, clear steps. Built for Sri Lanka by <strong>Career141</strong>.</p>
+        <button type="button" class="ft__switch" id="footer-mode-switch">Switch to For employers</button>
+      </div>
+
+      <div class="ft__cols">
+        <div class="ft__col">
+          <h4>For job seekers</h4>
+          <ul>
+            <li><a href="#next-section">Find jobs</a></li>
+            <li><a href="#">Companies</a></li>
+            <li><a href="#">Talent Pulse market data</a></li>
+            <li><a href="#">Skill badges</a></li>
+            <li><a href="#">Fresh graduates</a></li>
+            <li><a href="#">Safe overseas jobs</a></li>
+            <li><a href="#">Stay safe · Scam shield</a></li>
+          </ul>
+        </div>
+        <div class="ft__col">
+          <h4>For employers</h4>
+          <ul>
+            <li><a href="#next-section">Quick Post (no account)</a></li>
+            <li><a href="#why-section">Features</a></li>
+            <li><a href="#next-section">Hiring forecast</a></li>
+            <li><a href="#next-section">Simple pricing</a></li>
+            <li><a href="#why-section">Get verified</a></li>
+            <li><a href="#why-section">Executive lane</a></li>
+            <li><a href="#">Talk to us</a></li>
+          </ul>
+        </div>
+        <div class="ft__col">
+          <h4>Career141</h4>
+          <ul>
+            <li><a href="#">About Career141</a></li>
+            <li><a href="#">Employer stories</a></li>
+            <li><a href="#">Privacy first</a></li>
+            <li><a href="#">Help and support</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft__bottom">
+      <span>© 2026 Career141 · Talent Pulse (talentpulse.lk)</span>
+      <span>English · සිංහල · தமிழ்</span>
+    </div>
+  </footer>
+
+  <!-- Official Talent Pulse Slide-Over PulseSheet (hidden until tapping "See why") -->
+  <div class="tp-scrim" id="pulse-scrim" aria-hidden="true" hidden></div>
+  <aside class="tp-sheet" id="pulse-sheet" role="dialog" aria-modal="true" aria-labelledby="pulse-sheet-title" aria-hidden="true" hidden>
+    <div class="tp-sheet__head">
+      <span class="tp-ptile" aria-hidden="true">P</span>
+      <span class="tp-label">PULSE · ABOUT THIS JOB</span>
+      <button type="button" class="tp-sheet__x" id="pulse-sheet-close" aria-label="Close Pulse sheet">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="tp-sheet__body" id="pulse-sheet-body"></div>
+    <div class="tp-sheet__foot">
+      <a href="#" class="tp-btn tp-btn--primary tp-btn--arrow tp-btn--block">
+        <span>Create free account</span>
+        <span class="tp-btn__chip" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"/>
+            <path d="m13 6 6 6-6 6"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+  </aside>
+
+</body>
+
+</html>
